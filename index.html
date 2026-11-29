@@ -5,47 +5,93 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
   <title>PhishGuard — check a suspicious message</title>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <header>
-    <h1>PhishGuard</h1>
-    <p>Paste a suspicious SMS, WhatsApp message, e-mail or link to see how risky it is.</p>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="PhishGuard home">
+        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        PhishGuard
+      </a>
+      <nav aria-label="Main">
+        <a href="index.html" aria-current="page">Check a message</a>
+        <span class="soon" aria-disabled="true">Learn <small>soon</small></span>
+        <span class="soon" aria-disabled="true">Quiz <small>soon</small></span>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <p id="status" role="status">Loading… If this message stays, open the app through Live Server instead of double-clicking the file.</p>
-    <label for="input">Message or link</label>
-    <textarea id="input" rows="7" maxlength="50000" placeholder="e.g. Your KYC has expired. Update now: http://sbi-kyc-update.in"></textarea>
-    <div class="row">
-      <span id="count" aria-live="polite">0 / 50000</span>
-      <span class="buttons">
-        <button id="sample" type="button" class="secondary">Try a sample</button>
-        <button id="clear" type="button" class="secondary">Clear</button>
-        <button id="analyze" type="button">Analyze</button>
-      </span>
-    </div>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <h1>Is this message a scam?</h1>
+      <p>Paste a suspicious SMS, WhatsApp message, e-mail or link. PhishGuard checks it for phishing links, fake KYC alerts,
+        "digital arrest" threats and malicious apps, and tells you why.</p>
+      <ul class="badges" aria-label="Privacy">
+        <li>Checked on your device</li>
+        <li>Nothing is stored or sent</li>
+        <li>Free, no login</li>
+      </ul>
+    </section>
 
-    <section id="result" hidden aria-live="polite">
-      <h2 id="level"></h2>
-      <div class="meter" aria-hidden="true"><div id="bar"></div></div>
+    <p id="status" role="status">Loading… If this message stays, open the app through Live Server instead of double-clicking the file.</p>
+
+    <section class="card">
+      <label for="input">Message or link</label>
+      <p id="hint" class="hint">Paste the whole message, including any link. Links in it are never opened.</p>
+      <textarea id="input" rows="7" maxlength="50000" aria-describedby="hint error" placeholder="e.g. Your KYC has expired. Update now: http://sbi-kyc-update.in"></textarea>
+      <p id="error" class="error" role="alert" hidden>Paste a message or link first, then press Check message.</p>
+      <div class="row">
+        <span id="count">0 / 50000</span>
+        <span class="buttons">
+          <button id="sample" type="button" class="secondary">Try a sample</button>
+          <button id="clear" type="button" class="secondary">Clear</button>
+          <button id="analyze" type="button">Check message</button>
+        </span>
+      </div>
+    </section>
+
+    <section id="result" class="card" hidden aria-labelledby="level">
+      <div class="verdict">
+        <span class="icon" aria-hidden="true">
+          <svg class="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          <svg class="i-warn" viewBox="0 0 24 24"><path d="M12 6v8M12 18.5v.01"/></svg>
+          <svg class="i-bad" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg>
+        </span>
+        <div>
+          <h2 id="level" tabindex="-1"></h2>
+          <p id="summary"></p>
+        </div>
+        <p class="score"><span id="score">0</span><small>/100</small></p>
+      </div>
+      <div class="meter" aria-hidden="true">
+        <div id="marker" class="marker"></div>
+      </div>
+      <div class="scale" aria-hidden="true"><span>Safe</span><span>Suspicious</span><span>Dangerous</span></div>
 
       <h3>Why</h3>
-      <ul id="why"></ul>
+      <ul id="why" class="why"></ul>
 
       <h3>Your message</h3>
-      <p id="marked"></p>
+      <p id="marked" tabindex="0" role="region" aria-label="Your message with risky words marked"></p>
 
       <h3>What to do</h3>
-      <ul id="advice"></ul>
-      <p class="report">Lost money or shared details? Call <strong>1930</strong> right away or report at
-        <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>.</p>
+      <ul id="advice" class="advice"></ul>
+      <div class="report">
+        <p><strong>Lost money or shared details?</strong> Act within the first hour.</p>
+        <p class="report-actions">
+          <a class="call" href="tel:1930">Call 1930</a>
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">Report at cybercrime.gov.in</a>
+        </p>
+      </div>
       <p class="note">A screenshot of a score proves nothing — anyone can edit what their own screen shows. Paste the message here yourself to check it.</p>
     </section>
   </main>
 
-  <footer>Your message never leaves this device.</footer>
+  <footer class="wrap">PhishGuard · a cyber security awareness project · Your message never leaves this device.</footer>
 </body>
 </html>

@@ -56,20 +56,26 @@ Look-alike = a brand name inside a domain that is not the brand's real domain, o
 
 ## Analyzer page layout
 
-1. Header: PhishGuard + links to Analyzer, Learn, Quiz.
-2. Text box (50,000-char limit with counter); buttons Analyze, Clear, Try a sample.
-3. Result card, hidden until Analyze:
-   1. Score bar 0–100, coloured, level in words ("Dangerous — 82/100").
-   2. "Why" list: each hit with points and reason, biggest first.
-   3. The pasted text with matched words and URLs marked.
-   4. "What to do" box: advice lines + 1930 / cybercrime.gov.in.
-4. Footer: "Your message never leaves this device."
+Style: clean and trustworthy (light, blue accent); dark mode follows the phone/PC setting. All text meets WCAG AA contrast.
+
+1. Top bar: shield logo + PhishGuard; nav "Check a message", Learn and Quiz (marked "soon" until phase 4).
+2. Hero: "Is this message a scam?", one-line explanation, privacy badges (checked on your device, nothing stored, no login).
+3. Input card: text box (50,000-char limit with counter); buttons Check message, Try a sample, Clear (full width on phones).
+4. Result card, hidden until checked:
+   1. Verdict: SVG icon (✓ / ! / ✕), level in words, one-line summary, score "82/100". A score under 30 with any
+      warning sign shows "Low risk" with a grey "!"; only a message with no signs gets the green "Safe" ✓.
+   2. Meter with three zones at the real thresholds (Safe < 30 ≤ Suspicious < 60 ≤ Dangerous) and a marker at the score.
+   3. "Why" list: each hit with its points and reason, biggest first.
+   4. The pasted text with matched words and URLs marked.
+   5. "What to do": advice lines + report box with a Call 1930 button and cybercrime.gov.in link.
+   6. Note that a screenshot of a score proves nothing.
+5. Footer: project line + "Your message never leaves this device."
 
 ## Build steps
 
 Status (2026-11-29): steps 1 and 3–8 done (25 rules). Step 2: 174 labelled messages (100 scam, 74 genuine)
 built from researched scam types — see docs/DATASET.md; the team should still add real received messages.
-Step 9: layout checked at 375 px; contrast not yet measured.
+Step 9 done: layout checked at 375 px and desktop, contrast measured (AA in light and dark).
 
 | # | Step | Done when | Phase |
 | --- | --- | --- | --- |
