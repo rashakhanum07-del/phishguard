@@ -1,0 +1,32 @@
+:root {
+  --bg: #f6f8fa; --card: #fff; --text: #1f2328; --muted: #57606a; --line: #d0d7de; --brand: #0a58ca;
+  --safe: #1a7f37; --suspicious: #9a6700; --dangerous: #c62828; --mark: #fff1b8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+header, main, footer { max-width: 720px; margin: 0 auto; padding: 16px; }
+header h1 { margin: 8px 0 0; color: var(--brand); }
+header p, footer, #count { color: var(--muted); }
+footer { font-size: 14px; text-align: center; }
+
+label { font-weight: 600; display: block; margin-bottom: 6px; }
+textarea { width: 100%; padding: 12px; font: inherit; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+textarea:focus, button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin: 8px 0 16px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--brand); background: var(--brand); color: #fff; cursor: pointer; }
+button.secondary { background: var(--card); color: var(--brand); }
+
+#result { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+#level { margin: 0 0 8px; }
+.meter { height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+#bar { height: 100%; width: 0; transition: width .3s; }
+.Safe #level { color: var(--safe); }        .Safe #bar { background: var(--safe); }
+.Suspicious #level { color: var(--suspicious); } .Suspicious #bar { background: var(--suspicious); }
+.Dangerous #level { color: var(--dangerous); }  .Dangerous #bar { background: var(--dangerous); }
+h3 { margin: 20px 0 6px; font-size: 16px; }
+ul { margin: 0; padding-left: 20px; }
+#why .pts { font-weight: 700; display: inline-block; min-width: 3em; }
+#marked { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); padding: 12px; border-radius: 8px; margin: 0; }
+mark { background: var(--mark); color: inherit; border-bottom: 2px solid var(--dangerous); }
+.report { margin-top: 16px; padding: 12px; border-left: 4px solid var(--dangerous); background: var(--bg); }
