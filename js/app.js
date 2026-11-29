@@ -1,9 +1,18 @@
-import { analyze } from './engine.js';
-
-const [rules, brands, samples] = await Promise.all(
-  ['rules', 'brands', 'samples'].map(f => fetch(`data/${f}.json`).then(r => r.json())));
+import { analyze, MAX_LENGTH } from './engine.js';
 
 const $ = id => document.getElementById(id);
+
+// Buttons only work once the data is here, so say so instead of leaving a page that silently does nothing.
+let rules, brands, samples;
+try {
+  [rules, brands, samples] = await Promise.all(['rules', 'brands', 'samples'].map(f =>
+    fetch(`data/${f}.json`).then(r => { if (!r.ok) throw new Error(`${f}.json: ${r.status}`); return r.json(); })));
+  $('status').remove();
+} catch (e) {
+  $('status').textContent = `Could not load the app's data (${e.message}). Reload the page; if it still fails, open it through Live Server.`;
+  throw e;
+}
+
 const input = $('input'), result = $('result');
 
 const li = (text, pts) => {
@@ -37,7 +46,7 @@ function run() {
   result.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-const count = () => { $('count').textContent = `${input.value.length} / 5000`; };
+const count = () => { $('count').textContent = `${input.value.length} / ${MAX_LENGTH}`; };
 input.addEventListener('input', count);
 $('analyze').addEventListener('click', run);
 $('clear').addEventListener('click', () => { input.value = ''; count(); result.hidden = true; input.focus(); });

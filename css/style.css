@@ -29,4 +29,6 @@ ul { margin: 0; padding-left: 20px; }
 #why .pts { font-weight: 700; display: inline-block; min-width: 3em; }
 #marked { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); padding: 12px; border-radius: 8px; margin: 0; }
 mark { background: var(--mark); color: inherit; border-bottom: 2px solid var(--dangerous); }
+#status { padding: 12px; border-radius: 8px; background: var(--mark); }
+.note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
 .report { margin-top: 16px; padding: 12px; border-left: 4px solid var(--dangerous); background: var(--bg); }

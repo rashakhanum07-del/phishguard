@@ -57,7 +57,7 @@ Look-alike = a brand name inside a domain that is not the brand's real domain, o
 ## Analyzer page layout
 
 1. Header: PhishGuard + links to Analyzer, Learn, Quiz.
-2. Text box (5,000-char limit with counter); buttons Analyze, Clear, Try a sample.
+2. Text box (50,000-char limit with counter); buttons Analyze, Clear, Try a sample.
 3. Result card, hidden until Analyze:
    1. Score bar 0–100, coloured, level in words ("Dangerous — 82/100").
    2. "Why" list: each hit with points and reason, biggest first.
@@ -67,15 +67,15 @@ Look-alike = a brand name inside a domain that is not the brand's real domain, o
 
 ## Build steps
 
-Status (2026-11-29): steps 3–8 done. Step 1 done except the GitHub remote. Step 2 has a starter set of
-25 scam + 25 genuine messages written by Claude; the team must replace or extend it with 50 + 50 real ones.
+Status (2026-11-29): steps 1 and 3–8 done (25 rules). Step 2: 174 labelled messages (100 scam, 74 genuine)
+built from researched scam types — see docs/DATASET.md; the team should still add real received messages.
 Step 9: layout checked at 375 px; contrast not yet measured.
 
 | # | Step | Done when | Phase |
 | --- | --- | --- | --- |
 | 1 | Create folders and empty files; set up GitHub repo | Repo shows the file tree | 1 |
 | 2 | Collect 100 messages into `samples.json` with expected levels | 50 scam + 50 genuine, team-reviewed | 1 |
-| 3 | Write `rules.json` (all 16 rules) and `brands.json` | Every TRD rule has an entry | 1 |
+| 3 | Write `rules.json` (all 28 rules) and `brands.json` | Every TRD rule has an entry | 1 |
 | 4 | `extractUrls` + tests | Finds URLs with/without `https://`, ignores emails | 2 |
 | 5 | 9 URL checks + `checkUrl` + tests | `node --test` passes for every URL rule | 2 |
 | 6 | `checkText` (anyOf, allOf, each) + tests | Every pattern and keyword rule passes | 2 |

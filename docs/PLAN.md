@@ -28,7 +28,7 @@ browser extension, scanning real APK files.
 
 | ID | Requirement |
 | --- | --- |
-| FR-1 | Paste text, a URL, or both (up to 5,000 characters) and press Analyze. |
+| FR-1 | Paste text, a URL, or both (up to 50,000 characters) and press Analyze. |
 | FR-2 | Extract every URL, including ones without `http://`. |
 | FR-3 | Score 0–100; Safe 0–29, Suspicious 30–59, Dangerous 60–100. |
 | FR-4 | List each triggered rule with its points and a one-line reason. |
@@ -61,6 +61,22 @@ Each rule adds points once per message. Score = min(100, sum of fired points).
 | Keyword | Urgency or threat | "urgent", "account blocked", "turant" | +5 each, max +15 |
 | Keyword | Too-good-to-be-true reward | "you have won", "lottery", "cashback" | +5 each, max +15 |
 | Keyword | Account or KYC update | "KYC expired", "update PAN" | +5 each, max +15 |
+| Pattern | APK file named in the message | "Wedding Invitation.apk", "RTO Challan.apk" | +30 |
+| Pattern | Approve / enter PIN / scan QR to receive money | "enter UPI PIN to receive money" | +30 |
+| Pattern | Call-forwarding dial code | "dial *401*98xx…#" | +30 |
+| Pattern | "Debited" alert asking to reply NO/YES | "₹10,00,000 debited, reply NO" | +30 |
+| Pattern | Guaranteed or very high investment returns | "guaranteed returns", "300% returns" | +30 |
+| Pattern | Paid online tasks | "like YouTube videos", "prepaid task" | +25 |
+| Pattern | Parcel stuck / update address | "incomplete address", "package will be returned" | +20 |
+| Pattern | Leak threat + payment (sextortion) | "pay or your video goes viral" | +30 |
+| Pattern | New number / boss / officer asking for money | "this is my new number, send ₹15,000" | +25 |
+
+| URL | Link on a free hosting service | `sites.google.com/view/…`, `….web.app` | +20 |
+| URL | Real site used to redirect elsewhere | `google.com/url?q=https://…` | +20 |
+| Evasion | Disguised words (hidden characters, look-alike letters, leetspeak, spaced letters) | "0TP", "O T P", "ОТР" | +25 |
+
+Rules 17–25 were added after web research on current Indian scams; see docs/DATASET.md for sources.
+Rules 26–28 were added after the security audit; see docs/AUDIT.md.
 
 ## Non-functional requirements
 
@@ -104,3 +120,7 @@ Privacy (nothing leaves the browser), result < 1 s for 5,000 chars, load < 2 s o
 - 2026-11-29 — Blueprint added (docs/BLUEPRINT.md). Keyword and pattern checks merged into one `checkText`; `score` renamed `analyze`.
 - 2026-11-29 — Phases 1–3 built (engine, tests, analyzer page). App must be served locally (Live Server), not opened
   by double-click, because browsers block ES modules from file://. `package.json` added only to run `node --test`.
+- 2026-11-29 — Researched current Indian scam types; added 9 pattern rules (25 total) and expanded samples.json
+  to 174 labelled messages (docs/DATASET.md). APK words moved from app-install into a new apk-file rule (+30).
+- 2026-11-29 — Security audit (docs/AUDIT.md): text clean-up against disguised words, 3 new rules (28 total),
+  Hindi terms, input limit raised to 50,000 characters, Content Security Policy added, red-team suite in tests/attacks.test.js.

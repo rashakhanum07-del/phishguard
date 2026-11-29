@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <title>PhishGuard — check a suspicious message</title>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/app.js"></script>
@@ -14,10 +16,11 @@
   </header>
 
   <main>
+    <p id="status" role="status">Loading… If this message stays, open the app through Live Server instead of double-clicking the file.</p>
     <label for="input">Message or link</label>
-    <textarea id="input" rows="7" maxlength="5000" placeholder="e.g. Your KYC has expired. Update now: http://sbi-kyc-update.in"></textarea>
+    <textarea id="input" rows="7" maxlength="50000" placeholder="e.g. Your KYC has expired. Update now: http://sbi-kyc-update.in"></textarea>
     <div class="row">
-      <span id="count" aria-live="polite">0 / 5000</span>
+      <span id="count" aria-live="polite">0 / 50000</span>
       <span class="buttons">
         <button id="sample" type="button" class="secondary">Try a sample</button>
         <button id="clear" type="button" class="secondary">Clear</button>
@@ -39,6 +42,7 @@
       <ul id="advice"></ul>
       <p class="report">Lost money or shared details? Call <strong>1930</strong> right away or report at
         <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>.</p>
+      <p class="note">A screenshot of a score proves nothing — anyone can edit what their own screen shows. Paste the message here yourself to check it.</p>
     </section>
   </main>
 

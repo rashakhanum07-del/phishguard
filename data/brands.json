@@ -1,31 +1,256 @@
 {
-  "officialSuffixes": ["gov.in", "nic.in", "bank.in"],
+  "officialSuffixes": [
+    "gov.in",
+    "nic.in",
+    "bank.in"
+  ],
   "brands": [
-    { "name": "sbi", "domains": ["sbi.co.in", "onlinesbi.sbi", "sbi.bank.in"] },
-    { "name": "hdfc", "domains": ["hdfcbank.com"] },
-    { "name": "icici", "domains": ["icicibank.com"] },
-    { "name": "axis", "domains": ["axisbank.com"] },
-    { "name": "kotak", "domains": ["kotak.com"] },
-    { "name": "paytm", "domains": ["paytm.com"] },
-    { "name": "phonepe", "domains": ["phonepe.com"] },
-    { "name": "gpay", "domains": ["pay.google.com"] },
-    { "name": "google", "domains": ["google.com", "google.co.in"] },
-    { "name": "amazon", "domains": ["amazon.in", "amazon.com"] },
-    { "name": "flipkart", "domains": ["flipkart.com"] },
-    { "name": "indiapost", "domains": ["indiapost.gov.in"] },
-    { "name": "incometax", "domains": ["incometax.gov.in"] },
-    { "name": "uidai", "domains": ["uidai.gov.in"] },
-    { "name": "npci", "domains": ["npci.org.in"] },
-    { "name": "jio", "domains": ["jio.com"] },
-    { "name": "airtel", "domains": ["airtel.in"] },
-    { "name": "whatsapp", "domains": ["whatsapp.com"] },
-    { "name": "facebook", "domains": ["facebook.com"] },
-    { "name": "instagram", "domains": ["instagram.com"] },
-    { "name": "netflix", "domains": ["netflix.com"] },
-    { "name": "paypal", "domains": ["paypal.com"] },
-    { "name": "apple", "domains": ["apple.com"] },
-    { "name": "microsoft", "domains": ["microsoft.com"] },
-    { "name": "fedex", "domains": ["fedex.com"] },
-    { "name": "irctc", "domains": ["irctc.co.in"] }
+    {
+      "name": "sbi",
+      "domains": [
+        "sbi.co.in",
+        "onlinesbi.sbi",
+        "sbi.bank.in",
+        "sbicard.com",
+        "sbilife.co.in",
+        "sbimf.com",
+        "sbigeneral.in",
+        "sbisecurities.in"
+      ]
+    },
+    {
+      "name": "hdfc",
+      "domains": [
+        "hdfcbank.com",
+        "hdfclife.com",
+        "hdfcergo.com",
+        "hdfcfund.com",
+        "hdfcsec.com"
+      ]
+    },
+    {
+      "name": "icici",
+      "domains": [
+        "icicibank.com",
+        "icicidirect.com",
+        "iciciprulife.com",
+        "icicilombard.com"
+      ]
+    },
+    {
+      "name": "axis",
+      "domains": [
+        "axisbank.com",
+        "axismf.com",
+        "axisdirect.in"
+      ]
+    },
+    {
+      "name": "kotak",
+      "domains": [
+        "kotak.com",
+        "kotaksecurities.com",
+        "kotakbank.com"
+      ]
+    },
+    {
+      "name": "paytm",
+      "domains": [
+        "paytm.com",
+        "paytmbank.com",
+        "paytmmoney.com"
+      ]
+    },
+    {
+      "name": "phonepe",
+      "domains": [
+        "phonepe.com"
+      ]
+    },
+    {
+      "name": "gpay",
+      "domains": [
+        "pay.google.com"
+      ]
+    },
+    {
+      "name": "google",
+      "domains": [
+        "google.com",
+        "google.co.in"
+      ]
+    },
+    {
+      "name": "amazon",
+      "domains": [
+        "amazon.in",
+        "amazon.com",
+        "amazonpay.in"
+      ]
+    },
+    {
+      "name": "flipkart",
+      "domains": [
+        "flipkart.com"
+      ]
+    },
+    {
+      "name": "indiapost",
+      "domains": [
+        "indiapost.gov.in"
+      ]
+    },
+    {
+      "name": "incometax",
+      "domains": [
+        "incometax.gov.in"
+      ]
+    },
+    {
+      "name": "uidai",
+      "domains": [
+        "uidai.gov.in"
+      ]
+    },
+    {
+      "name": "npci",
+      "domains": [
+        "npci.org.in"
+      ]
+    },
+    {
+      "name": "jio",
+      "domains": [
+        "jio.com",
+        "jiomart.com",
+        "jiosaavn.com",
+        "jiocinema.com",
+        "jiofiber.com"
+      ]
+    },
+    {
+      "name": "airtel",
+      "domains": [
+        "airtel.in",
+        "airtel.com"
+      ]
+    },
+    {
+      "name": "whatsapp",
+      "domains": [
+        "whatsapp.com",
+        "whatsapp.net"
+      ]
+    },
+    {
+      "name": "facebook",
+      "domains": [
+        "facebook.com",
+        "fb.com"
+      ]
+    },
+    {
+      "name": "instagram",
+      "domains": [
+        "instagram.com"
+      ]
+    },
+    {
+      "name": "netflix",
+      "domains": [
+        "netflix.com"
+      ]
+    },
+    {
+      "name": "paypal",
+      "domains": [
+        "paypal.com"
+      ]
+    },
+    {
+      "name": "apple",
+      "domains": [
+        "apple.com",
+        "apple.co"
+      ]
+    },
+    {
+      "name": "microsoft",
+      "domains": [
+        "microsoft.com",
+        "microsoftonline.com"
+      ]
+    },
+    {
+      "name": "fedex",
+      "domains": [
+        "fedex.com"
+      ]
+    },
+    {
+      "name": "irctc",
+      "domains": [
+        "irctc.co.in",
+        "irctctourism.com"
+      ]
+    },
+    {
+      "name": "amzn",
+      "domains": [
+        "amzn.to",
+        "amzn.in",
+        "amazon.in",
+        "amazon.com"
+      ]
+    },
+    {
+      "name": "parivahan",
+      "domains": [
+        "parivahan.gov.in"
+      ]
+    },
+    {
+      "name": "vahan",
+      "domains": [
+        "vahan.parivahan.gov.in"
+      ]
+    },
+    {
+      "name": "pmkisan",
+      "domains": [
+        "pmkisan.gov.in"
+      ]
+    },
+    {
+      "name": "fastag",
+      "domains": [
+        "ihmcl.co.in"
+      ]
+    },
+    {
+      "name": "zerodha",
+      "domains": [
+        "zerodha.com"
+      ]
+    },
+    {
+      "name": "groww",
+      "domains": [
+        "groww.in"
+      ]
+    },
+    {
+      "name": "bluedart",
+      "domains": [
+        "bluedart.com"
+      ]
+    },
+    {
+      "name": "dtdc",
+      "domains": [
+        "dtdc.com",
+        "dtdc.in"
+      ]
+    }
   ]
 }
