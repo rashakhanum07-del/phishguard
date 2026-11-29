@@ -56,7 +56,8 @@ Look-alike = a brand name inside a domain that is not the brand's real domain, o
 
 ## Analyzer page layout
 
-Style: clean and trustworthy (light, blue accent); dark mode follows the phone/PC setting. All text meets WCAG AA contrast.
+Style: see docs/DESIGN.md (palette, fonts, icons). Dark mode follows the phone/PC setting. All text meets WCAG AA contrast.
+Below the result: "What PhishGuard checks" — three cards (Links, Words, Disguises).
 
 1. Top bar: shield logo + PhishGuard; nav "Check a message", Learn and Quiz (marked "soon" until phase 4).
 2. Hero: "Is this message a scam?", one-line explanation, privacy badges (checked on your device, nothing stored, no login).

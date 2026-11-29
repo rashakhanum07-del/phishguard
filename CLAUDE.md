@@ -32,7 +32,8 @@ That plan is the contract. Build what it says, nothing more.
 index.html        Analyzer page
 learn.html        Awareness pages (phishing, digital arrest, malicious apps, reporting)
 quiz.html         10-question quiz
-css/style.css
+css/style.css     Design tokens + styles (palette, fonts, icons: docs/DESIGN.md)
+fonts/            Self-hosted Lexend + Source Sans 3 (OFL licences inside)
 js/engine.js      Pure scoring functions: extractUrls, checkUrl, checkText, analyze
 js/app.js         Analyzer UI wiring
 js/quiz.js
