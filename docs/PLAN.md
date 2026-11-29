@@ -124,5 +124,7 @@ Privacy (nothing leaves the browser), result < 1 s for 50,000 chars, load < 2 s 
   to 174 labelled messages (docs/DATASET.md). APK words moved from app-install into a new apk-file rule (+30).
 - 2026-11-29 — Security audit (docs/AUDIT.md): text clean-up against disguised words, 3 new rules (28 total),
   Hindi terms, input limit raised to 50,000 characters, Content Security Policy added, red-team suite in tests/attacks.test.js.
+- 2026-11-29 — Repo made public and hosted on GitHub Pages: https://rashakhanum07-del.github.io/phishguard/
+  (`.nojekyll` so files are served as-is).
 - 2026-11-29 — UI redesign + design audit (ui-ux-pro-max rules). FR-3 display: a score under 30 where any rule fired is
   shown as "Low risk — N warning signs found" (grey "!"), not a green "Safe" tick. Engine levels and thresholds unchanged.
