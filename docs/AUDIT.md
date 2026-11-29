@@ -3,7 +3,8 @@
 **Goal:** try to make a scam score "Safe", or rig the score, then close every hole found.
 **Method:** a red-team test suite (`tests/attacks.test.js`, 30 tests) run before and after fixes, plus live browser tests
 for XSS (cross-site scripting: getting the page to run injected code).
-**Result:** before fixes 22 of 26 evasion attacks got through; after fixes all 26 are blocked and all 91 tests pass.
+**Result:** before fixes 22 of 26 evasion attacks got through; after fixes all 26 are blocked and all tests pass
+(93 after round 2, below).
 Accuracy on the 174-message dataset is unchanged (99/100 scams caught, 0 genuine marked Dangerous).
 
 ## Findings and fixes
@@ -40,6 +41,24 @@ Accuracy on the 174-message dataset is unchanged (99/100 scams caught, 0 genuine
 
 - Content Security Policy in `index.html`: only the app's own scripts, styles and data can load; no plugins, no form posts.
 - `no-referrer`, so opening the cybercrime.gov.in link does not reveal the page you came from.
+
+## Round 2 — full audit after the UI redesign (2026-11-29)
+
+Code, security, accessibility, performance and docs, checked in code and live in the browser.
+
+| # | Area | Finding | Fix |
+| --- | --- | --- | --- |
+| 16 | Bug | Disguised scam words ("0TP", "O T P", hidden characters, a line break mid-phrase, `sbi-kyc[.]in`, `hxxp://`) were scored but not marked in "Your message" | New `highlightRanges()` in the engine marks the original text, disguises included; unit-tested |
+| 17 | Speed | Marking a 4,000-link flood took 4.6 s | Exact matches use plain search (29 ms); forgiving patterns capped at 100 terms (110 ms worst case) |
+| 18 | Accessibility | `aria-disabled` on the plain-text "soon" menu items is not valid there | Removed; the visible "soon" label explains it |
+| 19 | Accessibility | On phones the main button moved first on screen but stayed last in Tab order | Button order is the same everywhere: Check message, Try a sample, Clear |
+| 20 | Polish | No favicon (browser asks for one → 404 on every visit), no page description | Inline SVG favicon, description and theme colour |
+| 21 | Repo | Git printed line-ending warnings on every commit (Windows) | `.gitattributes` keeps LF line endings |
+| 22 | Docs | Plan said "< 1 s for 5,000 chars" and showed only Safe/Suspicious/Dangerous | Updated to 50,000 chars and the "Low risk" display |
+
+Checked and fine: no HTML-writing code (test enforced), CSP still blocks outside scripts, all links `noopener` +
+`no-referrer`, no dependencies to attack, 50,000-character analysis 143 ms in the browser, page weight 68 KB,
+headings in order (h1 → h2 → h3), every button and link has a name, focus visible, AA contrast in both themes.
 
 ## Residual risks (cannot be fully fixed by rules)
 

@@ -80,7 +80,7 @@ Rules 26–28 were added after the security audit; see docs/AUDIT.md.
 
 ## Non-functional requirements
 
-Privacy (nothing leaves the browser), result < 1 s for 5,000 chars, load < 2 s on 4G, input rendered with
+Privacy (nothing leaves the browser), result < 1 s for 50,000 chars, load < 2 s on 4G, input rendered with
 `textContent`, works at 360 px, WCAG AA contrast, rules in JSON, unit-tested engine, works offline.
 
 ## Success criteria

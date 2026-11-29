@@ -6,6 +6,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Paste a suspicious SMS, WhatsApp message or link and see if it is a scam. Runs on your device; nothing is sent.">
+  <meta name="theme-color" content="#0b57d0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z' fill='%230b57d0'/%3E%3Cpath d='m8.5 12 2.5 2.5 4.5-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <title>PhishGuard — check a suspicious message</title>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/app.js"></script>
@@ -20,8 +23,8 @@
       </a>
       <nav aria-label="Main">
         <a href="index.html" aria-current="page">Check a message</a>
-        <span class="soon" aria-disabled="true">Learn <small>soon</small></span>
-        <span class="soon" aria-disabled="true">Quiz <small>soon</small></span>
+        <span class="soon">Learn <small>soon</small></span>
+        <span class="soon">Quiz <small>soon</small></span>
       </nav>
     </div>
   </header>
@@ -48,9 +51,9 @@
       <div class="row">
         <span id="count">0 / 50000</span>
         <span class="buttons">
+          <button id="analyze" type="button">Check message</button>
           <button id="sample" type="button" class="secondary">Try a sample</button>
           <button id="clear" type="button" class="secondary">Clear</button>
-          <button id="analyze" type="button">Check message</button>
         </span>
       </div>
     </section>

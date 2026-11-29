@@ -1,4 +1,4 @@
-import { analyze, MAX_LENGTH } from './engine.js';
+import { analyze, highlightRanges, MAX_LENGTH } from './engine.js';
 
 const $ = id => document.getElementById(id);
 
@@ -26,10 +26,12 @@ const li = (text, pts) => {
 function markText(text, terms) {
   const out = $('marked');
   out.replaceChildren();
-  if (!terms.length) return out.append(text);
-  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const re = new RegExp(`(${[...terms].sort((a, b) => b.length - a.length).map(esc).join('|')})`, 'gi');
-  text.split(re).forEach((part, i) => out.append(i % 2 ? Object.assign(document.createElement('mark'), { textContent: part }) : part));
+  let at = 0;
+  for (const [s, e] of highlightRanges(text, terms)) {
+    out.append(text.slice(at, s), Object.assign(document.createElement('mark'), { textContent: text.slice(s, e) }));
+    at = e;
+  }
+  out.append(text.slice(at));
 }
 
 // A score under 30 with warning signs is shown as "Low risk", never with a green "Safe" tick (see PLAN.md change log).

@@ -159,6 +159,48 @@ export function checkText(text, rules) {
   return hits;
 }
 
+// --- Highlighting ---------------------------------------------------------------------------
+// Matches are found in cleaned text ("share the otp"), but the user sees what they pasted ("share the 0TP",
+// "sbi-kyc[.]in", a line break mid-phrase). Each matched term becomes a forgiving pattern that also accepts the
+// disguises analyze() undoes, so the original words can be marked.
+const LOOK = {};
+for (const [k, v] of Object.entries({ ...HOMO, ...LEET })) (LOOK[v] ??= []).push(k);
+const cls = s => s.replace(/[\]\\^-]/g, '\\$&');
+const GAP = `[${INV}]*(?:[ .\\-_*·•][${INV}]*)?`; // optional separator or hidden characters between letters
+const DOT = '(?:\\.|\\[\\s*(?:\\.|dot)\\s*\\]|\\(\\s*(?:\\.|dot)\\s*\\)|\\{\\s*(?:\\.|dot)\\s*\\})';
+function loose(term) {
+  const http = /^http/.test(term);
+  const chars = [...(http ? term.slice(4) : term)];
+  return (http ? 'h(?:tt|xx)p' : '') + chars.map((c, i) => {
+    const p = c === ' ' ? '\\s+' : c === '.' ? DOT : LOOK[c] ? `[${cls(c + LOOK[c].join(''))}]` : esc(c);
+    return p + (/\p{L}/u.test(c) && /\p{L}/u.test(chars[i + 1] ?? '') ? GAP : '');
+  }).join('');
+}
+
+/** [start, end] ranges in the ORIGINAL text for the matched terms of an analysis, disguises included. */
+export function highlightRanges(text, terms) {
+  const lower = text.toLowerCase(), found = [], hidden = [];
+  // Exact matches by plain search (fast even for thousands of links); only disguised terms need the forgiving pattern,
+  // which was 4.6 s on a 4,000-link flood when used for every term.
+  for (const t of new Set(terms)) {
+    let i = lower.indexOf(t), any = false;
+    for (; i !== -1; i = lower.indexOf(t, i + t.length)) { found.push([i, i + t.length]); any = true; }
+    if (!any) hidden.push(t);
+  }
+  // shortcut: at most 100 disguised terms are marked (rule words first, then links); marking never changes the score.
+  const isLink = t => /[./]/.test(t);
+  const loosen = hidden.sort((a, b) => isLink(a) - isLink(b)).slice(0, 100);
+  if (loosen.length) {
+    const re = new RegExp(loosen.sort((a, b) => b.length - a.length).map(loose).join('|'), 'giu');
+    for (const m of text.matchAll(re)) if (m[0]) found.push([m.index, m.index + m[0].length]);
+  }
+  // Keep the longest of overlapping ranges, left to right.
+  found.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  const out = [];
+  for (const r of found) if (!out.length || r[0] >= out.at(-1)[1]) out.push(r);
+  return out;
+}
+
 /** Full analysis: each rule counts once, points only ever add up (nothing subtracts), score capped at 100. */
 export function analyze(text, rules, brands) {
   const clean = text.slice(0, MAX_LENGTH).normalize('NFKC').replace(DEFANG, '.').replace(HXXP, 'http$1://');

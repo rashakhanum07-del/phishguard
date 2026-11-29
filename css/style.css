@@ -99,7 +99,6 @@ footer { color: var(--muted); font-size: 14px; text-align: center; padding-block
 
 @media (max-width: 480px) {
   .buttons, .buttons button { width: 100%; }
-  #analyze { order: -1; }
   .verdict { grid-template-columns: auto 1fr; }
   .score { grid-column: 1 / -1; }
 }

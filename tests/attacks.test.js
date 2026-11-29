@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { analyze } from '../js/engine.js';
+import { analyze, highlightRanges } from '../js/engine.js';
 
 const load = f => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8'));
 const rules = load('rules'), brands = load('brands'), samples = load('samples');
@@ -50,6 +50,17 @@ test('disguising a word is itself flagged (evasion rule)', () => {
   for (const t of ['share the 0TP', 'share the O​TP', 'share the ОTP', 'share the O T P']) assert.ok(ids(t).includes('evasion'), t);
   for (const t of ['Your OTP is 4521', 'Happy Diwali 👨‍👩‍👧 from all of us', 'Your 5G plan is active',
                    'Visit your nearest A.T.M. to change your card PIN.', 'Pay via U.P.I. at the canteen.']) assert.ok(!ids(t).includes('evasion'), t);
+});
+
+test('disguised words are still marked in the original text', () => {
+  const marked = t => { const r = run(t); return highlightRanges(t, r.hits.flatMap(h => h.match)).map(([s, e]) => t.slice(s, e)); };
+  assert.deepEqual(marked('Please share the\nOTP now'), ['share the\nOTP']);
+  assert.deepEqual(marked('Please share the 0TP now'), ['share the 0TP']);
+  assert.deepEqual(marked('Please share the O T P now'), ['share the O T P']);
+  assert.deepEqual(marked('Please share the O​TP now'), ['share the O​TP']);
+  assert.deepEqual(marked('Please share the ОTP now'), ['share the ОTP']);
+  assert.ok(marked('Update KYC at sbi-kyc[.]in/login').includes('sbi-kyc[.]in/login'));
+  assert.ok(marked('Login: hxxp://103.45.67.89/kyc').includes('hxxp://103.45.67.89/kyc'));
 });
 
 test('no code turns text into HTML (XSS guard)', () => {
